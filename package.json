@@ -1,0 +1,11 @@
+{
+  "name": "realy",
+  "version": "0.1.1",
+  "description": "Real answers on Y, the social network inside RL Career Hub. Runs a small AI on your own PC.",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "build": "node build.js",
+    "test": "node --test test/brain.test.cjs test/ai.test.cjs"
+  }
+}

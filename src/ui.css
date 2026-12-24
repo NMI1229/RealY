@@ -1,0 +1,109 @@
+/* RealY. Uses the Hub's own colours and sizes, so it follows every theme (base Hub, dark site, Overhaul). */
+.ry-i { width: 1.15em; height: 1.15em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ry-act { display: inline-flex; align-items: center; gap: 7px; border: none; background: none; font: inherit; color: var(--text-dim); cursor: pointer; padding: 7px 11px; margin: -7px -11px; border-radius: 999px; }
+.ry-act:hover { color: var(--red); background: color-mix(in srgb, var(--red) 10%, transparent); }
+.ry-act:disabled { cursor: default; color: var(--text-dim); background: none; }
+.ry-like.on { color: var(--red); font-weight: 700; }
+.ry-like.on .ry-i { fill: currentColor; }
+.ry-post { cursor: pointer; }
+.xs-feed .ry-post:hover { background: color-mix(in srgb, var(--text) 3%, transparent); }
+.ry-more, .ry-link { border: none; background: none; font: inherit; cursor: pointer; color: var(--red); font-weight: 700; padding: 0; }
+.ry-more { display: block; margin-top: 10px; font-size: var(--f-body); }
+.ry-more:hover, .ry-link:hover { text-decoration: underline; }
+.ry-act:focus-visible, .ry-link:focus-visible, .ry-more:focus-visible, .ry-seg button:focus-visible, .ry-flag:focus-visible, .ry-pill:focus-visible, .ry-noti:focus-visible, .ry-trend:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+
+/* writing */
+.ry-write { display: flex; gap: 13px; align-items: flex-start; padding: 14px 18px; border-bottom: 1px solid var(--rule); }
+.ry-write .x-face, .ry-reply .x-face { flex: none; }
+.ry-field { flex: 1; min-width: 0; }
+.ry-field .ry-text, .ry-field .ry-text:hover, .ry-field .ry-text:focus { border: none; border-radius: 0; outline: none; background: none; box-shadow: none; }
+.ry-text { display: block; width: 100%; box-sizing: border-box; resize: none; overflow: hidden; border: none; outline: none; background: none; color: var(--text); font: inherit; font-size: var(--f-sub); line-height: 1.4; padding: 10px 0; min-height: 46px; }
+.ry-text::placeholder { color: var(--text-dim); opacity: 1; }
+.ry-send { flex: none; align-self: flex-end; }
+.ry-send:disabled { opacity: 0.45; cursor: default; }
+.ry-inline { padding: 8px 12px; margin-top: 10px; border: 1px solid var(--rule); border-radius: 14px; align-items: center; background: var(--card); }
+.ry-inline:focus-within { border-color: var(--red); }
+.ry-inline .ry-text { font-size: var(--f-lg); padding: 5px 0; min-height: 0; }
+.ry-row { display: flex; align-items: center; gap: 14px; }
+.ry-compose .ry-row { padding-top: 6px; }
+.ry-note { color: var(--text-dim); font-size: var(--f-body); line-height: 1.45; margin: 0; }
+.ry-row .ry-note { flex: 1; min-width: 0; }
+.ry-count { color: var(--text-dim); font-size: var(--f-body); font-variant-numeric: tabular-nums; }
+.ry-bad { color: var(--red-deep, var(--red)); font-weight: 600; }
+
+/* thread */
+.xs-feed .ry-root .x-post { border-bottom: none; padding-bottom: 12px; cursor: default; }
+.xs-feed .ry-root .x-post:hover { background: none; }
+.xs-feed .ry-root .x-text { font-size: var(--f-sub); line-height: 1.4; margin: 6px 0 14px; }
+.ry-fx { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 11px 18px 12px 77px; font-size: var(--f-body); font-weight: 700; }
+.ry-fx .up { color: var(--green); }
+.ry-fx .down { color: var(--red-deep, var(--red)); }
+.ry-reply .x-text { white-space: pre-line; }
+.xs-feed .x-post .x-actions.ry-actions { justify-content: flex-start !important; max-width: none !important; gap: 26px !important; font-size: var(--f-body) !important; align-items: center; margin-top: 12px; }
+.ry-by { color: var(--text-dim); font-size: var(--f-body); }
+.ry-sub { padding-left: 72px !important; position: relative; }
+.ry-sub::before { content: ''; position: absolute; left: 40px; top: 0; bottom: 0; width: 2px; background: var(--rule); }
+.ry-me { background: color-mix(in srgb, var(--red) 5%, transparent); }
+.ry-club { display: inline-block; width: 17px; height: 17px; align-self: center; overflow: hidden; flex: none; }
+.xs-feed .ry-club .crest { display: block; width: 17px; height: 17px; min-width: 0; margin: 0; padding: 0; font-size: 6px; line-height: 17px; text-align: center; border-radius: 4px; }
+.xs-feed .ry-club .crest img { display: block; width: 17px; height: 17px; object-fit: contain; }
+.ry-new { animation: ry-in 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes ry-in { from { opacity: 0; transform: translateY(8px); } }
+.ry-typing { display: flex; align-items: center; gap: 5px; padding: 16px 18px; color: var(--text-dim); font-size: var(--f-body); }
+.ry-typing i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: ry-dot 1.1s infinite ease-in-out; }
+.ry-typing i:nth-child(2) { animation-delay: 0.15s; }
+.ry-typing i:nth-child(3) { animation-delay: 0.3s; }
+.ry-typing span { margin-left: 7px; }
+@keyframes ry-dot { 0%, 60%, 100% { opacity: 0.3; } 30% { opacity: 1; } }
+.ry-care, .ry-hint { margin: 14px 18px; padding: 14px 16px; border-radius: 14px; background: var(--card); line-height: 1.5; }
+.ry-hint { color: var(--text-dim); font-size: var(--f-body); }
+
+/* setup */
+.ry-setup { margin: 16px 18px; padding: 18px; border-radius: 16px; background: var(--card); }
+.ry-setup h2, .ry-panel h2 { margin: 0 0 6px; font: inherit; font-size: var(--f-sub); font-weight: 800; letter-spacing: 0; text-transform: none; }
+.ry-setup p { margin: 0 0 14px; line-height: 1.5; color: var(--text-dim); font-size: var(--f-lg); }
+.ry-setup .xs-pick { background: var(--panel-2); margin-bottom: 8px; padding: 13px 16px; }
+.ry-setup .xs-pick-name { font-size: var(--f-lg); }
+.ry-setup .xs-pick-note { font-size: var(--f-body); }
+.ry-go { margin-top: 8px; }
+.ry-bar { height: 8px; border-radius: 999px; background: var(--rule); overflow: hidden; margin: 4px 0 10px; }
+.ry-bar i { display: block; height: 100%; border-radius: 999px; background: var(--red); transition: width 0.4s linear; }
+.ry-bar i.wait { animation: ry-dot 1.4s infinite ease-in-out; }
+.ry-pill { display: block; width: 100%; border: none; border-bottom: 1px solid var(--rule); background: none; font: inherit; font-weight: 700; color: var(--red); padding: 13px; cursor: pointer; }
+.ry-pill:hover { background: var(--card-hover); }
+
+/* settings */
+.ry-panel { padding: 6px 18px 40px; }
+.ry-panel h2 { margin-top: 26px; }
+.ry-panel h2:first-child { margin-top: 10px; }
+.ry-panel > .ry-note { margin-bottom: 12px; }
+.ry-model, .ry-flag { display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px 0; border: none; border-bottom: 1px solid var(--rule); background: none; color: var(--text); font: inherit; text-align: left; }
+.ry-flag { cursor: pointer; }
+.ry-model span, .ry-flag span { flex: 1; min-width: 0; }
+.ry-model small, .ry-flag small { display: block; margin-top: 3px; color: var(--text-dim); font-size: var(--f-body); line-height: 1.4; }
+.ry-model em { font-style: normal; font-weight: 700; color: var(--green); }
+.ry-flag i { flex: none; width: 44px; height: 26px; border-radius: 999px; background: var(--raise-line); position: relative; transition: background 0.15s; }
+.ry-flag i::after { content: ''; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform 0.15s; }
+.ry-flag[aria-checked="true"] i { background: var(--green); }
+.ry-flag[aria-checked="true"] i::after { transform: translateX(18px); }
+.ry-seg { display: flex; gap: 8px; margin: 8px 0 10px; }
+.ry-seg button { flex: 1; padding: 11px 8px; border: 2px solid transparent; border-radius: 12px; background: var(--card); color: var(--text); font: inherit; font-weight: 700; cursor: pointer; }
+.ry-seg button:hover { background: var(--card-hover); }
+.ry-seg button[aria-pressed="true"] { border-color: var(--red); }
+
+/* side box and notifications */
+.ry-trend { display: block; width: 100%; padding: 10px 16px; border: none; background: none; color: var(--text); font: inherit; text-align: left; }
+button.ry-trend { cursor: pointer; }
+button.ry-trend:hover { background: var(--card-hover); }
+.ry-trend small { display: block; color: var(--text-dim); font-size: var(--f-body); }
+.ry-trend b { display: block; font-weight: 800; margin: 1px 0; }
+.xs-side > .ry-trends { padding-bottom: 10px; }
+.xs-side > .ry-trends, .xs-side:has(> .ry-trends) > * { flex: none; } /* the column scrolls instead of squeezing its boxes */
+.xs-note.ry-noti { width: 100%; border-left: none; border-right: none; border-top: none; background: none; color: var(--text); font: inherit; text-align: left; align-items: flex-start; }
+.ry-faces { display: flex; flex: none; }
+.ry-faces > * + * { margin-left: -16px; }
+.ry-faces > * { box-shadow: 0 0 0 2px var(--panel-2); border-radius: 50%; }
+.ry-noti-text { min-width: 0; flex: 1; }
+.ry-noti-text > span { display: block; }
+.ry-noti .xs-note-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .ry-new, .ry-typing i, .ry-bar i.wait { animation: none; } }
